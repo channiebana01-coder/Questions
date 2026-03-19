@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Aidah 🤍</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #0b1a2a;
+  color: white;
+  overflow: hidden;
+}
+
+.slide {
+  display: none;
+  height: 100vh;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  text-align: center;
+  padding: 20px;
+}
+
+.active {
+  display: flex;
+}
+
+.text {
+  font-size: 24px;
+  max-width: 700px;
+  line-height: 1.6;
+}
+
+/* opening */
+.line {
+  opacity: 0;
+  margin: 10px 0;
+}
+
+.start-btn {
+  position: absolute;
+  bottom: 40px;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 20px;
+  background: white;
+  color: #0b1a2a;
+  display: none;
+  cursor: pointer;
+}
+
+/* next */
+.next-btn {
+  margin-top: 30px;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 20px;
+  background: white;
+  color: #0b1a2a;
+  cursor: pointer;
+}
+
+/* final */
+.choice {
+  margin-top: 30px;
+}
+
+.yes, .no {
+  padding: 10px 20px;
+  margin: 10px;
+  border-radius: 20px;
+  border: none;
+  cursor: pointer;
+}
+
+.yes {
+  background: white;
+  color: #0b1a2a;
+}
+
+.no {
+  background: transparent;
+  border: 1px solid white;
+  color: white;
+  position: relative;
+}
+
+/* tulips */
+.tulip {
+  position: absolute;
+  bottom: -30px;
+  animation: up 6s linear infinite;
+}
+
+@keyframes up {
+  from { transform: translateY(0); opacity: 0; }
+  to { transform: translateY(-110vh); opacity: 1; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- OPENING -->
+<div class="slide active" id="opening">
+  <div class="text">
+    <div class="line" id="l1">Hi Aidah… 🤍</div>
+    <div class="line" id="l2">I made this for you.</div>
+    <div class="line" id="l3">I hope you like it.</div>
+  </div>
+
+  <button class="start-btn" onclick="nextSlide()">Start</button>
+</div>
+
+<!-- SLIDES -->
+<div class="slide">
+  <div class="text" id="t1"></div>
+  <button class="next-btn" onclick="nextSlide()">Next</button>
+</div>
+
+<div class="slide">
+  <div class="text" id="t2"></div>
+  <button class="next-btn" onclick="nextSlide()">Next</button>
+</div>
+
+<div class="slide">
+  <div class="text" id="t3"></div>
+  <button class="next-btn" onclick="nextSlide()">Next</button>
+</div>
+
+<div class="slide">
+  <div class="text" id="t4"></div>
+  <button class="next-btn" onclick="nextSlide()">Next</button>
+</div>
+
+<div class="slide">
+  <div class="text" id="t5"></div>
+  <button class="next-btn" onclick="nextSlide()">Next</button>
+</div>
+
+<div class="slide">
+  <div class="text" id="t6"></div>
+  <button class="next-btn" onclick="nextSlide()">Next</button>
+</div>
+
+<div class="slide">
+  <div class="text" id="t7"></div>
+  <button class="next-btn" onclick="nextSlide()">Next</button>
+</div>
+
+<div class="slide">
+  <div class="text" id="t8"></div>
+  <button class="next-btn" onclick="nextSlide()">Next</button>
+</div>
+
+<div class="slide">
+  <div class="text" id="t9"></div>
+  <button class="next-btn" onclick="nextSlide()">Next</button>
+</div>
+
+<!-- FINAL -->
+<div class="slide">
+  <div class="text" id="finalText"></div>
+
+  <div class="choice">
+    <button class="yes" onclick="yes()">Yes 🤍</button>
+    <button class="no" id="noBtn">No</button>
+  </div>
+</div>
+
+<script>
+let slides = document.querySelectorAll(".slide");
+let current = 0;
+
+/* OPENING animation (simple & safe) */
+setTimeout(() => { document.getElementById("l1").style.opacity = 1; }, 500);
+setTimeout(() => { document.getElementById("l2").style.opacity = 1; }, 1500);
+setTimeout(() => { document.getElementById("l3").style.opacity = 1; }, 2500);
+setTimeout(() => { document.querySelector(".start-btn").style.display = "block"; }, 3500);
+
+/* TEXT CONTENT */
+const texts = [
+  "I love the little things about you…",
+  "The way you’re addicted to coffee ☕ and still eat Kinder Joy even though you’re allergic to chocolate😂…",
+  "I love your Violet 🐰—your little source of comfort, your safe place, especially when I’m not there with you.",
+  "Sometimes you overthink the smallest things… but I’ll always be there to asssure you.",
+  "When you call me setan or jahat (ik it's just becuz you're embarassed hehe).",
+  "You make me feel comfortable in a way I never expected.",
+  "From all the little things... to every moment we've shared.",
+  "I didn't expect it, i didn't plan it... but now, you're the only girl in my mind.",
+  "Now i know, with not more doubts—— i’ve fallen in love with you. 🤍",
+  "So… will you go out with me Aidah? 🌷🤍"
+];
+
+/* typing */
+function type(el, text) {
+  el.innerHTML = "";
+  let i = 0;
+  let interval = setInterval(() => {
+    el.innerHTML += text[i];
+    i++;
+    if (i >= text.length) clearInterval(interval);
+  }, 30);
+}
+
+/* next slide */
+function nextSlide() {
+  slides[current].classList.remove("active");
+  current++;
+  slides[current].classList.add("active");
+
+  let textEl = slides[current].querySelector(".text");
+  if (textEl) {
+    type(textEl, texts[current - 1]);
+  }
+}
+
+/* YES */
+  document.querySelector(".yes").addEventListener("click", ()=>{
+    document.body.innerHTML = `
+    <div style="display:flex;justify-content:center;align-items:center;height:100vh;text-align:center;">
+    <div style="font-size:28px;">
+    YAYYY… hehehe🤍🌷<br><br>
+    I don’t even know how to explain how happy I am right now.<br>
+    Thank you for choosing me and believing in me🥰.<br><br>
+    I’ll do my best to make you the happiest girl ever.<br><br>
+    I love you to the moon and back❤️.
+    </div></div>`;
+  });
+
+/* NO kabur */
+document.getElementById("noBtn").addEventListener("mouseover", function() {
+  this.style.position = "absolute";
+  this.style.top = Math.random()*80 + "%";
+  this.style.left = Math.random()*80 + "%";
+});
+
+/* tulips */
+setInterval(() => {
+  let t = document.createElement("div");
+  t.className = "tulip";
+  t.innerHTML = "🌷";
+  t.style.left = Math.random()*100 + "vw";
+  document.body.appendChild(t);
+  setTimeout(()=>t.remove(),6000);
+}, 600);
+</script>
+
+</body>
+</html>
